@@ -128,6 +128,69 @@
             animation: heartbeat 2s infinite;
         }
 
+
+        /* Feminine dark theme */
+        html[data-theme="dark"] body {
+            background: radial-gradient(circle at 15% 0%, #382038 0%, #1b1421 42%, #120e18 100%);
+            color: #f8eaf4;
+        }
+        html[data-theme="dark"] .card {
+            background: rgba(42, 29, 47, 0.94) !important;
+            border-color: rgba(225, 145, 190, 0.22) !important;
+            box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.55);
+            color: #f8eaf4;
+        }
+        html[data-theme="dark"] header {
+            background: rgba(30, 21, 36, 0.94) !important;
+            border-color: rgba(225, 145, 190, 0.2) !important;
+        }
+        html[data-theme="dark"] .text-plum { color: #f7e8f2 !important; }
+        html[data-theme="dark"] .text-plum\/75,
+        html[data-theme="dark"] .text-plum\/70,
+        html[data-theme="dark"] .text-plum\/65,
+        html[data-theme="dark"] .text-plum\/60 { color: #cbb8ca !important; }
+        html[data-theme="dark"] .bg-white { background-color: #302337 !important; }
+        html[data-theme="dark"] .bg-pinksoft,
+        html[data-theme="dark"] .bg-pinksoft\/60,
+        html[data-theme="dark"] .bg-pinksoft\/70,
+        html[data-theme="dark"] .bg-pinksoft\/50,
+        html[data-theme="dark"] .bg-pinksoft\/40 { background-color: #482b43 !important; }
+        html[data-theme="dark"] .bg-lavsoft,
+        html[data-theme="dark"] .bg-lavsoft\/70 { background-color: #392a46 !important; }
+        html[data-theme="dark"] .border-pinkmain\/20,
+        html[data-theme="dark"] .border-pinkmain\/25,
+        html[data-theme="dark"] .border-pinkmain\/30,
+        html[data-theme="dark"] .border-pinkmain\/35 { border-color: rgba(231, 151, 194, 0.28) !important; }
+        html[data-theme="dark"] .border-lavmain\/30 { border-color: rgba(196, 157, 220, 0.3) !important; }
+        html[data-theme="dark"] input,
+        html[data-theme="dark"] textarea,
+        html[data-theme="dark"] select {
+            background-color: #302337 !important;
+            color: #fff1f8 !important;
+            border-color: rgba(231, 151, 194, 0.35) !important;
+        }
+        html[data-theme="dark"] input::placeholder,
+        html[data-theme="dark"] textarea::placeholder { color: #bca9bd !important; }
+        html[data-theme="dark"] #page-home > div:first-child {
+            background: linear-gradient(120deg, #713b64 0%, #754b70 52%, #51416f 100%) !important;
+        }
+        html[data-theme="dark"] #ios-install-modal > .card { background: #302337 !important; }
+        html[data-theme="dark"] .mobile-nav-btn.active { color: #f5a0ca !important; }
+        html[data-theme="dark"] .mobile-nav-btn.active .m-icon { background: #482b43 !important; }
+        html[data-theme="dark"] ::-webkit-scrollbar-track { background: #211827; }
+        html[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #b96c9d; }
+        #theme-toggle {
+            border: 1px solid rgba(236, 72, 153, 0.25);
+            background: linear-gradient(135deg, #fff0f7, #f2e8ff);
+            color: #713b64;
+            min-width: 42px;
+        }
+        html[data-theme="dark"] #theme-toggle {
+            background: linear-gradient(135deg, #55304f, #403354);
+            border-color: rgba(240, 160, 205, 0.3);
+            color: #ffe8f5;
+        }
+
         /* Scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #fce4ec; }
@@ -182,6 +245,11 @@
                 <button onclick="switchPage('goals')" data-page="goals" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all text-plum">🎯 أهدافي</button>
                 <button onclick="switchPage('journal')" data-page="journal" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all text-plum">✨ مفكرة ونصائح</button>
             </nav>
+
+            <!-- Theme Toggle -->
+            <button id="theme-toggle" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي" title="تبديل الوضع الليلي" class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shadow-sm transition hover:scale-105">
+                <span id="theme-toggle-icon">🌙</span>
+            </button>
 
             <!-- Date Badge -->
             <div class="hidden sm:flex items-center gap-2 bg-lavsoft px-3.5 py-2 rounded-2xl text-xs font-bold text-plum border border-lavmain/30">
@@ -869,6 +937,30 @@
             state.journal = document.getElementById('journal-text').value;
             saveState();
             document.getElementById('journal-status').textContent = 'تم الحفظ تلقائياً ✓';
+        }
+
+        // Theme preference
+        function applyTheme(theme) {
+            const dark = theme === 'dark';
+            document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+            const icon = document.getElementById('theme-toggle-icon');
+            if (icon) icon.textContent = dark ? '☀️' : '🌙';
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', dark ? '#211827' : '#ec4899');
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme') || 'light';
+            const next = current === 'dark' ? 'light' : 'dark';
+            try { localStorage.setItem('ghamza_theme', next); } catch (e) {}
+            applyTheme(next);
+            toast(next === 'dark' ? 'تم تفعيل الوضع الليلي 🌙' : 'تم تفعيل الوضع النهاري ☀️', '🌸');
+        }
+
+        try {
+            applyTheme(localStorage.getItem('ghamza_theme') || 'light');
+        } catch (e) {
+            applyTheme('light');
         }
 
         // Init
