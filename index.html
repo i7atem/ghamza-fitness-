@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالم غمزة الرياضي | Ghamza's Fitness World</title>
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#ec4899">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="عالم غمزة">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- Apple Touch Icon (Inline SVG Data URL) -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23f48fb1'/%3E%3Cstop offset='100%25' stop-color='%23ce93d8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cpath d='M90 132c-2 0-4-.8-5.5-2.2C54 102 36 85.5 36 66c0-15.5 12-27 27-27 8.8 0 17.2 4.3 22.5 11.2.9 1.2 2.3 1.9 3.8 1.9h1.4c1.5 0 2.9-.7 3.8-1.9C99.8 43.3 108.2 39 117 39c15 0 27 11.5 27 27 0 19.5-18 36-48.5 63.8-1.5 1.4-3.5 2.2-5.5 2.2z' fill='%23fff'/%3E%3Crect x='66' y='74' width='48' height='8' rx='4' fill='%23ec4899'/%3E%3Crect x='60' y='66' width='10' height='24' rx='4' fill='%23ec4899'/%3E%3Crect x='110' y='66' width='10' height='24' rx='4' fill='%23ec4899'/%3E%3C/svg%3E">
+
+    <!-- Dynamic Web App Manifest (Data URL) -->
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D8%B9%D8%A7%D9%84%D9%85%20%D8%BA%D9%85%D8%B2%D8%A9%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%22%2C%22short_name%22%3A%22%D8%BA%D9%85%D8%B2%D8%A9%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23fff1f2%22%2C%22theme_color%22%3A%22%23ec4899%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20192%20192'%253E%253Crect%20width%3D'192'%20height%3D'192'%20rx%3D'42'%20fill%3D'%2523ec4899'%2F%253E%253Cpath%20d%3D'M96%20140c-2%200-4-.8-5.5-2.2C58%20108%2038%2090%2038%2070c0-16%2013-28%2029-28%209%200%2018%204%2024%2012%201%201%202.5%202%204%202h2c1.5%200%203-1%204-2%206-8%2015-12%2024-12%2016%200%2029%2012%2029%2028%200%2020-20%2038-52.5%2067.8-1.5%201.4-3.5%202.2-5.5%202.2z'%20fill%3D'%2523fff'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+
+    <!-- Google Fonts: Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        pinksoft: '#fce4ec',
+                        pinkmain: '#f48fb1',
+                        pinkdark: '#ec407a',
+                        lavsoft: '#f3e5f5',
+                        lavmain: '#ce93d8',
+                        lavdark: '#ab47bc',
+                        rosegold: '#e09f96',
+                        plum: '#4a2536',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #fff8fa 45%, #f3e5f5 100%);
+            background-attachment: fixed;
+            color: #4a2536;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(244, 143, 177, 0.35);
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(224, 159, 150, 0.2);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeSlide 0.35s ease;
+        }
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Active Navigation Buttons */
+        .nav-btn.active {
+            background: linear-gradient(135deg, #f48fb1 0%, #ce93d8 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 14px rgba(244, 143, 177, 0.45);
+        }
+
+        .mobile-nav-btn.active {
+            color: #ec407a;
+            font-weight: 800;
+        }
+        .mobile-nav-btn.active .m-icon {
+            background: #fce4ec;
+            transform: translateY(-2px);
+        }
+
+        /* Water Cup Animation */
+        .water-cup {
+            transition: all 0.25s ease;
+        }
+        .water-cup.filled {
+            background: linear-gradient(180deg, #64b5f6 0%, #29b6f6 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 10px rgba(41, 182, 246, 0.35);
+        }
+
+        /* Custom Checkbox */
+        .chk-input:checked + .chk-box {
+            background: linear-gradient(135deg, #f48fb1 0%, #ab47bc 100%);
+            border-color: transparent;
+        }
+        .chk-input:checked + .chk-box svg {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .chk-input:checked ~ .chk-text {
+            text-decoration: line-through;
+            opacity: 0.55;
+        }
+
+        /* Heartbeat */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            20% { transform: scale(1.18); }
+            40% { transform: scale(1); }
+        }
+        .heart-pulse {
+            display: inline-block;
+            animation: heartbeat 2s infinite;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #fce4ec; }
+        ::-webkit-scrollbar-thumb { background: #f48fb1; border-radius: 99px; }
+    </style>
+</head>
+<body class="min-h-screen pb-24 md:pb-12">
+
+    <!-- Toast Container (replaces alert) -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"></div>
+
+    <!-- iOS Install Instructions Modal -->
+    <div id="ios-install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum/50 backdrop-blur-sm p-4">
+        <div class="card max-w-sm w-full p-6 text-center space-y-4 bg-white">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-pinkmain to-lavmain flex items-center justify-center text-3xl shadow-md">
+                📲
+            </div>
+            <h3 class="text-xl font-extrabold text-plum">تثبيت تطبيق غمزة على آيفون</h3>
+            <p class="text-sm text-plum/75 leading-relaxed">
+                لإضافة التطبيق إلى شاشة هاتفكِ الرئيسية مثل أي تطبيق حقيقي:
+            </p>
+            <div class="text-right space-y-2.5 bg-pinksoft/60 p-4 rounded-2xl text-sm font-bold text-plum">
+                <div>1. افتحي الصفحة في متصفح <strong>Safari</strong></div>
+                <div>2. اضغطي على زر المشاركة <strong>Share (⬆️)</strong> في الأسفل</div>
+                <div>3. اختاري <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong></div>
+            </div>
+            <button onclick="closeIosModal()" class="w-full bg-gradient-to-l from-pinkdark to-lavdark text-white font-bold py-2.5 rounded-xl text-sm shadow-sm">
+                حسناً، فهمت 💕
+            </button>
+        </div>
+    </div>
+
+    <!-- Top Header & Desktop Nav -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-pinkmain/25 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 h-20 flex items-center justify-between gap-4">
+            <!-- Brand -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchPage('home')">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pinkmain via-rosegold to-lavmain flex items-center justify-center text-white text-xl shadow-md">
+                    🌸
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold text-plum leading-tight">عالم غمزة الرياضي</h1>
+                    <p class="text-[11px] sm:text-xs font-bold text-pinkdark">Ghamza's Fitness World</p>
+                </div>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-1.5 bg-pinksoft/70 p-1.5 rounded-2xl border border-pinkmain/20">
+                <button onclick="switchPage('home')" data-page="home" class="nav-btn active px-4 py-2 rounded-xl text-sm font-bold transition-all text-plum">🏠 الرئيسية</button>
+                <button onclick="switchPage('workouts')" data-page="workouts" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all text-plum">💪 التمارين</button>
+                <button onclick="switchPage('nutrition')" data-page="nutrition" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all text-plum">🥗 الغذاء</button>
+                <button onclick="switchPage('goals')" data-page="goals" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all text-plum">🎯 أهدافي</button>
+                <button onclick="switchPage('journal')" data-page="journal" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all text-plum">✨ مفكرة ونصائح</button>
+            </nav>
+
+            <!-- Date Badge -->
+            <div class="hidden sm:flex items-center gap-2 bg-lavsoft px-3.5 py-2 rounded-2xl text-xs font-bold text-plum border border-lavmain/30">
+                <span>📅</span>
+                <span id="current-date">اليوم</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 pt-6 space-y-6">
+
+        <!-- Dismissible PWA Install Banner -->
+        <div id="install-banner" class="hidden card p-4 bg-gradient-to-l from-pinksoft via-white to-lavsoft border border-pinkmain/40 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pinkdark to-lavdark text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
+                    📱
+                </div>
+                <div>
+                    <div class="font-extrabold text-sm text-plum">ثبّت التطبيق على هاتفك</div>
+                    <div class="text-[11px] font-bold text-plum/65">افتحي عالم غمزة بضغطة واحدة من شاشتكِ الرئيسية</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="triggerInstall()" class="bg-gradient-to-l from-pinkdark to-pinkmain text-white font-extrabold text-xs px-4 py-2 rounded-xl shadow-sm hover:opacity-95 transition">
+                    تثبيت الآن
+                </button>
+                <button onclick="dismissInstallBanner()" class="text-plum/50 hover:text-pinkdark text-sm font-bold px-2 py-1" title="إخفاء">✕</button>
+            </div>
+        </div>
+
+        <!-- ================================================= -->
+        <!-- 1. الرئيسية (Home) -->
+        <!-- ================================================= -->
+        <section id="page-home" class="page-section active space-y-5">
+            <!-- Hero Greeting & Love Quote -->
+            <div class="rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden" style="background: linear-gradient(120deg, #f48fb1 0%, #e09f96 50%, #ce93d8 100%);">
+                <div class="relative z-10 space-y-4">
+                    <span class="inline-block bg-white/25 backdrop-blur-sm px-3.5 py-1 rounded-full text-xs font-bold">
+                        ✨ مساحتكِ الخاصة للصحة والجمال
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold">
+                        أهلاً يا أجمل غمزة <span class="heart-pulse">💕</span>
+                    </h2>
+                    <div class="bg-white/20 backdrop-blur-md border border-white/30 rounded-2xl p-4 sm:p-5 max-w-2xl">
+                        <p id="love-quote-text" class="text-base sm:text-lg font-bold leading-relaxed">
+                            "يا غمزة، قوتكِ وإرادتكِ تزيدانكِ جمالاً كل يوم. أنا فخور بكِ في كل خطوة 💕"
+                        </p>
+                        <button onclick="nextQuote()" class="mt-3 bg-white text-pinkdark hover:bg-pinksoft font-extrabold text-xs px-4 py-2 rounded-xl shadow-sm transition-all inline-flex items-center gap-1.5">
+                            <span>💌</span> رسالة تحفيزية أخرى
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Summary Cards -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-5">
+                <div class="card p-4 text-center">
+                    <div class="text-2xl mb-1">🔥</div>
+                    <div id="sum-streak" class="text-2xl sm:text-3xl font-extrabold text-pinkdark">0</div>
+                    <div class="text-[11px] sm:text-xs font-bold text-plum/70">أيام الالتزام</div>
+                </div>
+                <div class="card p-4 text-center">
+                    <div class="text-2xl mb-1">🏋️‍♀️</div>
+                    <div id="sum-workouts" class="text-2xl sm:text-3xl font-extrabold text-lavdark">0</div>
+                    <div class="text-[11px] sm:text-xs font-bold text-plum/70">تمارين اليوم</div>
+                </div>
+                <div class="card p-4 text-center">
+                    <div class="text-2xl mb-1">🥗</div>
+                    <div id="sum-calories" class="text-2xl sm:text-3xl font-extrabold text-rosegold">0</div>
+                    <div class="text-[11px] sm:text-xs font-bold text-plum/70">سعرة اليوم</div>
+                </div>
+            </div>
+
+            <!-- Water Tracker & Mood Selector -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Interactive 8-Cup Water Tracker -->
+                <div class="card p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <h3 class="font-extrabold text-lg text-plum">💧 متابع شرب الماء</h3>
+                            <p class="text-xs text-plum/60">اضغطي على الأكواب لملئها (8 أكواب يومياً)</p>
+                        </div>
+                        <span id="water-badge" class="bg-sky-100 text-sky-600 font-extrabold text-sm px-3 py-1 rounded-full">0 / 8</span>
+                    </div>
+
+                    <div class="w-full h-3 bg-sky-50 rounded-full overflow-hidden mb-4 border border-sky-100">
+                        <div id="water-bar" class="h-full bg-gradient-to-l from-sky-400 to-cyan-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                    </div>
+
+                    <div id="water-cups-grid" class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Mood Selector -->
+                <div class="card p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-extrabold text-lg text-plum">🌸 كيف تشعرين اليوم؟</h3>
+                        <p class="text-xs text-plum/60 mb-4">اختاري مزاجكِ لأرسل لكِ طاقة إيجابية</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <button onclick="setMood('مليئة بالطاقة')" data-mood="مليئة بالطاقة" class="mood-btn p-3 rounded-2xl bg-pinksoft/60 border-2 border-transparent hover:border-pinkmain transition flex flex-col items-center gap-1">
+                                <span class="text-2xl">⚡</span>
+                                <span class="text-[11px] font-bold">مليئة بالطاقة</span>
+                            </button>
+                            <button onclick="setMood('سعيدة')" data-mood="سعيدة" class="mood-btn p-3 rounded-2xl bg-pinksoft/60 border-2 border-transparent hover:border-pinkmain transition flex flex-col items-center gap-1">
+                                <span class="text-2xl">🥰</span>
+                                <span class="text-[11px] font-bold">سعيدة</span>
+                            </button>
+                            <button onclick="setMood('هادئة')" data-mood="هادئة" class="mood-btn p-3 rounded-2xl bg-pinksoft/60 border-2 border-transparent hover:border-pinkmain transition flex flex-col items-center gap-1">
+                                <span class="text-2xl">🧘‍♀️</span>
+                                <span class="text-[11px] font-bold">هادئة</span>
+                            </button>
+                            <button onclick="setMood('متعبة')" data-mood="متعبة" class="mood-btn p-3 rounded-2xl bg-pinksoft/60 border-2 border-transparent hover:border-pinkmain transition flex flex-col items-center gap-1">
+                                <span class="text-2xl">😴</span>
+                                <span class="text-[11px] font-bold">متعبة</span>
+                            </button>
+                        </div>
+                    </div>
+                    <p id="mood-msg" class="text-xs font-bold text-center text-lavdark mt-4 bg-lavsoft/70 py-2 rounded-xl">
+                        اختاري شعوركِ اليوم يا جميلة 💜
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- 2. التمارين (Workouts) -->
+        <!-- ================================================= -->
+        <section id="page-workouts" class="page-section space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-plum">💪 تمارين غمزة</h2>
+                    <p class="text-xs sm:text-sm text-plum/65">اختاري القسم وحددي التمارين التي أنجزتِها اليوم</p>
+                </div>
+                <span id="workout-progress-text" class="inline-block bg-pinksoft text-pinkdark font-extrabold text-xs px-3.5 py-1.5 rounded-full">تم إنجاز 0 من 0</span>
+            </div>
+
+            <!-- Interactive Workout Timer -->
+            <div class="card p-5 border-2 border-lavmain/40">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="text-center md:text-right">
+                        <h3 class="font-extrabold text-lg text-plum">⏱️ مؤقت التمرين</h3>
+                        <p class="text-xs text-plum/60">اضبطي وقت الجولة أو الاستراحة بضغطة واحدة</p>
+                    </div>
+                    <div id="timer-display" class="text-4xl font-extrabold font-mono tracking-widest text-pinkdark bg-pinksoft/70 px-7 py-2.5 rounded-2xl border border-pinkmain/30 min-w-[160px] text-center">
+                        01:00
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        <button onclick="setTimer(30)" class="px-3 py-1.5 rounded-xl bg-lavsoft hover:bg-lavmain/30 text-lavdark text-xs font-bold transition">30 ث</button>
+                        <button onclick="setTimer(60)" class="px-3 py-1.5 rounded-xl bg-lavsoft hover:bg-lavmain/30 text-lavdark text-xs font-bold transition">60 ث</button>
+                        <button onclick="setTimer(120)" class="px-3 py-1.5 rounded-xl bg-lavsoft hover:bg-lavmain/30 text-lavdark text-xs font-bold transition">2 د</button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="timer-toggle-btn" onclick="toggleTimer()" class="bg-gradient-to-l from-pinkdark to-pinkmain text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow-sm hover:opacity-95 transition">ابدئي ▶</button>
+                        <button onclick="resetTimer()" class="bg-pinksoft text-pinkdark font-bold px-3.5 py-2.5 rounded-xl text-sm hover:bg-pinkmain/25 transition">إعادة ↺</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                <button onclick="filterWorkouts('all')" data-wcat="all" class="wcat-btn shrink-0 px-4 py-2 rounded-2xl text-sm font-bold bg-pinkdark text-white transition">الكل</button>
+                <button onclick="filterWorkouts('cardio')" data-wcat="cardio" class="wcat-btn shrink-0 px-4 py-2 rounded-2xl text-sm font-bold bg-white text-plum border border-pinkmain/30 transition">🔥 كارديو</button>
+                <button onclick="filterWorkouts('strength')" data-wcat="strength" class="wcat-btn shrink-0 px-4 py-2 rounded-2xl text-sm font-bold bg-white text-plum border border-pinkmain/30 transition">🏋️‍♀️ مقاومة</button>
+                <button onclick="filterWorkouts('yoga')" data-wcat="yoga" class="wcat-btn shrink-0 px-4 py-2 rounded-2xl text-sm font-bold bg-white text-plum border border-pinkmain/30 transition">🧘‍♀️ مرونة ويوجا</button>
+                <button onclick="filterWorkouts('home')" data-wcat="home" class="wcat-btn shrink-0 px-4 py-2 rounded-2xl text-sm font-bold bg-white text-plum border border-pinkmain/30 transition">🏡 منزلية</button>
+            </div>
+
+            <!-- Exercise List -->
+            <div id="workouts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- 3. الغذاء (Nutrition) -->
+        <!-- ================================================= -->
+        <section id="page-nutrition" class="page-section space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-plum">🥗 الغذاء الصحي</h2>
+                    <p class="text-xs sm:text-sm text-plum/65">تابعي وجباتكِ، السعرات، والبروتين اليومي</p>
+                </div>
+                <div class="card px-5 py-2.5 flex items-center gap-5">
+                    <div class="text-center">
+                        <span class="block text-[10px] font-bold text-plum/60">السعرات اليوم</span>
+                        <span id="nut-total-cal" class="text-lg font-extrabold text-pinkdark">0</span>
+                    </div>
+                    <div class="w-px h-7 bg-pinkmain/30"></div>
+                    <div class="text-center">
+                        <span class="block text-[10px] font-bold text-plum/60">البروتين (جم)</span>
+                        <span id="nut-total-prot" class="text-lg font-extrabold text-lavdark">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Smoothie of the Day -->
+            <div class="rounded-3xl p-5 sm:p-6 text-white shadow-md flex flex-col sm:flex-row items-center gap-5" style="background: linear-gradient(120deg, #ce93d8 0%, #f48fb1 100%);">
+                <div class="w-16 h-16 rounded-2xl bg-white/25 backdrop-blur-sm flex items-center justify-center text-4xl shrink-0">🥤</div>
+                <div class="flex-1 text-center sm:text-right">
+                    <span class="inline-block bg-white/25 text-[11px] font-bold px-3 py-0.5 rounded-full mb-1">✨ سموثي اليوم</span>
+                    <h3 class="text-xl font-extrabold">سموثي التوت والفراولة الوردي</h3>
+                    <p class="text-xs sm:text-sm text-white/95 mt-1">كوب فراولة مجمدة + نصف كوب توت + ملعقة بذور الشيا + كوب حليب لوز + نصف موزة. مثالي لنضارة البشرة بعد التمرين!</p>
+                </div>
+                <div class="bg-white/25 px-4 py-2 rounded-2xl text-center shrink-0">
+                    <span class="block text-lg font-extrabold">210</span>
+                    <span class="text-[11px] font-bold">سعرة</span>
+                </div>
+            </div>
+
+            <!-- Add Custom Meal Form -->
+            <form onsubmit="addCustomMeal(event)" class="card p-5 space-y-3">
+                <h3 class="font-extrabold text-base text-plum">➕ إضافة وجبة مخصصة</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+                    <input id="meal-name" type="text" required placeholder="اسم الوجبة..." class="bg-pinksoft/50 border border-pinkmain/30 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-pinkdark">
+                    <select id="meal-type" class="bg-pinksoft/50 border border-pinkmain/30 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-pinkdark">
+                        <option value="فطور">🍳 فطور</option>
+                        <option value="غداء">🥗 غداء</option>
+                        <option value="عشاء">🍲 عشاء</option>
+                        <option value="سناك">🍓 سناك</option>
+                    </select>
+                    <input id="meal-cal" type="number" required min="1" placeholder="السعرات (مثلاً 250)" class="bg-pinksoft/50 border border-pinkmain/30 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-pinkdark">
+                    <input id="meal-prot" type="number" required min="0" placeholder="البروتين (جم)" class="bg-pinksoft/50 border border-pinkmain/30 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-pinkdark">
+                </div>
+                <button type="submit" class="w-full sm:w-auto bg-gradient-to-l from-pinkdark to-lavdark text-white font-bold px-6 py-2.5 rounded-xl text-sm shadow-sm hover:opacity-95 transition">
+                    إضافة الوجبة لليوم
+                </button>
+            </form>
+
+            <!-- Meals List -->
+            <div id="meals-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- 4. أهدافي (Goals) -->
+        <!-- ================================================= -->
+        <section id="page-goals" class="page-section space-y-5">
+            <div>
+                <h2 class="text-2xl font-extrabold text-plum">🎯 أهداف غمزة</h2>
+                <p class="text-xs sm:text-sm text-plum/65">تابعي التزامكِ الأسبوعي وأضيفي أهدافكِ الجديدة</p>
+            </div>
+
+            <!-- Weekly Activity Tracker -->
+            <div class="card p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="font-extrabold text-lg text-plum">📅 متابع النشاط الأسبوعي</h3>
+                        <p class="text-xs text-plum/60">اضغطي على اليوم عند إتمام تمرينكِ</p>
+                    </div>
+                    <span id="weekly-badge" class="bg-pinksoft text-pinkdark font-extrabold text-xs px-3 py-1 rounded-full">0 / 7 أيام</span>
+                </div>
+                <div id="weekly-grid" class="grid grid-cols-7 gap-1.5 sm:gap-3">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Custom Goals List -->
+            <div class="card p-5 sm:p-6">
+                <h3 class="font-extrabold text-lg text-plum mb-4">✨ قائمة أهدافي</h3>
+                <form onsubmit="addGoal(event)" class="flex gap-2 mb-4">
+                    <input id="goal-input" type="text" required placeholder="أضيفي هدفاً جديداً (مثلاً: المشي 30 دقيقة)..." class="flex-1 bg-pinksoft/50 border border-pinkmain/30 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-pinkdark">
+                    <button type="submit" class="bg-pinkdark text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow-sm hover:opacity-95 transition shrink-0">إضافة +</button>
+                </form>
+                <div id="goals-list" class="space-y-2.5">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- 5. مفكرة ونصائح (Journal & Tips) -->
+        <!-- ================================================= -->
+        <section id="page-journal" class="page-section space-y-5">
+            <div>
+                <h2 class="text-2xl font-extrabold text-plum">✨ مفكرة غمزة ونصائح العناية</h2>
+                <p class="text-xs sm:text-sm text-plum/65">اكتبي يومياتكِ بكل حب وتذكري دائماً العناية بنفسكِ</p>
+            </div>
+
+            <!-- Private Journal -->
+            <div class="card p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-extrabold text-lg text-plum">📝 يومياتي الخاصة</h3>
+                    <span id="journal-status" class="text-xs font-bold text-lavdark">محفوظة تلقائياً</span>
+                </div>
+                <textarea id="journal-text" rows="5" oninput="saveJournal()" placeholder="كيف كان يومكِ وتمرينكِ يا بطلة؟ اكتبي هنا ما يسعد قلبكِ..." class="w-full bg-pinksoft/45 border border-pinkmain/30 rounded-2xl p-4 text-sm leading-relaxed focus:outline-none focus:border-pinkdark resize-none"></textarea>
+            </div>
+
+            <!-- Self-Care & Recovery Tips -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="card p-5 border-r-4 border-pinkmain">
+                    <div class="text-2xl mb-1.5">🧴</div>
+                    <h4 class="font-extrabold text-plum mb-1">نضارة البشرة بعد التمرين</h4>
+                    <p class="text-xs sm:text-sm text-plum/75 leading-relaxed">اغسلي وجهكِ بماء فاتر وغسول لطيف بعد التمرين لإزالة العرق، ثم استخدمي مرطباً خفيفاً لتحافظي على إشراقتكِ.</p>
+                </div>
+                <div class="card p-5 border-r-4 border-lavmain">
+                    <div class="text-2xl mb-1.5">🧘‍♀️</div>
+                    <h4 class="font-extrabold text-plum mb-1">إطالة العضلات (Stretching)</h4>
+                    <p class="text-xs sm:text-sm text-plum/75 leading-relaxed">خصصي 5 إلى 10 دقائق للإطالة بعد التمرين لتقليل الشد العضلي ومنح جسمكِ مرونة وراحة.</p>
+                </div>
+                <div class="card p-5 border-r-4 border-sky-400">
+                    <div class="text-2xl mb-1.5">💧</div>
+                    <h4 class="font-extrabold text-plum mb-1">سر الترطيب الدائم</h4>
+                    <p class="text-xs sm:text-sm text-plum/75 leading-relaxed">الماء يجدد طاقتكِ، يحمي بشرتكِ، ويساعد جسمكِ على الاستشفاء بشكل أسرع بعد كل مجهود رياضي.</p>
+                </div>
+                <div class="card p-5 border-r-4 border-rosegold">
+                    <div class="text-2xl mb-1.5">🌙</div>
+                    <h4 class="font-extrabold text-plum mb-1">النوم الجميل</h4>
+                    <p class="text-xs sm:text-sm text-plum/75 leading-relaxed">7 إلى 8 ساعات نوم عميق هي أجمل هدية تقدمينها لجسمكِ ولبشرتكِ لتستيقظي بكل نشاط وحيوية.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-pinkmain/25 px-2 py-2 flex items-center justify-around shadow-[0_-4px_15px_rgba(244,143,177,0.15)]">
+        <button onclick="switchPage('home')" data-page="home" class="mobile-nav-btn active flex flex-col items-center gap-0.5 text-[11px] font-bold text-plum/70">
+            <span class="m-icon px-2.5 py-1 rounded-xl text-base transition-all">🏠</span>
+            <span>الرئيسية</span>
+        </button>
+        <button onclick="switchPage('workouts')" data-page="workouts" class="mobile-nav-btn flex flex-col items-center gap-0.5 text-[11px] font-bold text-plum/70">
+            <span class="m-icon px-2.5 py-1 rounded-xl text-base transition-all">💪</span>
+            <span>التمارين</span>
+        </button>
+        <button onclick="switchPage('nutrition')" data-page="nutrition" class="mobile-nav-btn flex flex-col items-center gap-0.5 text-[11px] font-bold text-plum/70">
+            <span class="m-icon px-2.5 py-1 rounded-xl text-base transition-all">🥗</span>
+            <span>الغذاء</span>
+        </button>
+        <button onclick="switchPage('goals')" data-page="goals" class="mobile-nav-btn flex flex-col items-center gap-0.5 text-[11px] font-bold text-plum/70">
+            <span class="m-icon px-2.5 py-1 rounded-xl text-base transition-all">🎯</span>
+            <span>أهدافي</span>
+        </button>
+        <button onclick="switchPage('journal')" data-page="journal" class="mobile-nav-btn flex flex-col items-center gap-0.5 text-[11px] font-bold text-plum/70">
+            <span class="m-icon px-2.5 py-1 rounded-xl text-base transition-all">✨</span>
+            <span>مذكرتي</span>
+        </button>
+    </nav>
+
+    <script>
+        const STORAGE_KEY = 'ghamza_fitness_v2';
+
+        const quotes = [
+            "يا غمزة، قوتكِ وإرادتكِ تزيدانكِ جمالاً كل يوم. أنا فخور بكِ في كل خطوة 💕",
+            "كل تمرين اليوم هو هدية جميلة تقدمينها لنفسكِ وصحتكِ يا بطلتي 🌸",
+            "أنتِ أجمل حين تبتسمين، وأقوى حين تواصلين السعي رغم التعب ✨",
+            "تذكري دائماً: خطوة صغيرة كل يوم تصنع فرقاً كبيراً. أحبكِ دائماً 💖",
+            "اعتني بنفسكِ جيداً يا أغلى ما أملك، فالعالم يشرق بحبكِ وطاقتكِ 🌹"
+        ];
+
+        const workoutsList = [
+            { id: 'w1', cat: 'cardio', title: 'قفز الحبل أو الجري بالمكان', sets: '3 × 60 ثانية', icon: '🔥' },
+            { id: 'w2', cat: 'cardio', title: 'تمرين Jumping Jacks', sets: '3 × 20 عدة', icon: '⚡' },
+            { id: 'w3', cat: 'strength', title: 'سكوات (Squats)', sets: '4 × 15 عدة', icon: '🍑' },
+            { id: 'w4', cat: 'strength', title: 'تمرين الطعنات (Lunges)', sets: '3 × 12 لكل رجل', icon: '🦵' },
+            { id: 'w5', cat: 'home', title: 'بلانك (Plank)', sets: '3 × 45 ثانية', icon: '💪' },
+            { id: 'w6', cat: 'home', title: 'ضغط على الركب (Push-ups)', sets: '3 × 10 عدات', icon: '🏡' },
+            { id: 'w7', cat: 'yoga', title: 'إطالة القطة والبقرة', sets: 'دقيقتان بهدوء', icon: '🧘‍♀️' },
+            { id: 'w8', cat: 'yoga', title: 'وضعية الطفل للاسترخاء', sets: '3 دقائق', icon: '🌸' }
+        ];
+
+        const weekDays = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+
+        let state = {
+            quoteIdx: 0,
+            water: 0,
+            mood: '',
+            checkedWorkouts: {},
+            meals: [
+                { id: 'm1', name: 'شوفان بالتوت والفراولة', type: 'فطور', cal: 320, prot: 12, done: false },
+                { id: 'm2', name: 'سلطة سيزر بالدجاج المشوي', type: 'غداء', cal: 450, prot: 35, done: false },
+                { id: 'm3', name: 'زبادي يوناني مع خيار', type: 'عشاء', cal: 210, prot: 16, done: false },
+                { id: 'm4', name: 'تفاحة مع زبدة فول سوداني', type: 'سناك', cal: 190, prot: 6, done: false }
+            ],
+            weeklyDays: [false, false, false, false, false, false, false],
+            goals: [
+                { id: 1, text: 'شرب 8 أكواب ماء يومياً 💧', done: false },
+                { id: 2, text: 'إتمام 4 أيام تمرين هذا الأسبوع 💪', done: false },
+                { id: 3, text: 'النوم 8 ساعات متواصلة 🌙', done: false }
+            ],
+            journal: ''
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) state = Object.assign(state, JSON.parse(raw));
+            } catch (e) {
+                console.warn('Could not load state', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+            updateSummary();
+        }
+
+        function toast(msg, icon = '✨') {
+            const box = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = 'bg-plum/90 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-lg text-center transition-all duration-300 opacity-0 -translate-y-2';
+            el.textContent = `${icon} ${msg}`;
+            box.appendChild(el);
+            requestAnimationFrame(() => el.classList.remove('opacity-0', '-translate-y-2'));
+            setTimeout(() => {
+                el.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => el.remove(), 300);
+            }, 2400);
+        }
+
+        // Navigation
+        function switchPage(page) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById('page-' + page);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.page === page);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Home: Quotes
+        function nextQuote() {
+            state.quoteIdx = (state.quoteIdx + 1) % quotes.length;
+            document.getElementById('love-quote-text').textContent = `"${quotes[state.quoteIdx]}"`;
+            saveState();
+        }
+
+        // Home: Water
+        function toggleWaterCup(num) {
+            state.water = (state.water === num) ? num - 1 : num;
+            saveState();
+            renderWater();
+            if (state.water === 8) toast('أكملتِ هدف الماء اليومي يا بطلة!', '💧');
+        }
+
+        function renderWater() {
+            document.getElementById('water-badge').textContent = `${state.water} / 8`;
+            document.getElementById('water-bar').style.width = `${(state.water / 8) * 100}%`;
+            const grid = document.getElementById('water-cups-grid');
+            let html = '';
+            for (let i = 1; i <= 8; i++) {
+                const filled = i <= state.water;
+                html += `<button onclick="toggleWaterCup(${i})" class="water-cup ${filled ? 'filled' : 'bg-sky-50 text-sky-500 border-sky-200'} border-2 rounded-2xl py-2.5 flex flex-col items-center justify-center text-xs font-extrabold">
+                    <span class="text-base">${filled ? '💧' : '🥤'}</span>
+                    <span>${i}</span>
+                </button>`;
+            }
+            grid.innerHTML = html;
+        }
+
+        // Home: Mood
+        function setMood(m) {
+            state.mood = m;
+            saveState();
+            renderMood();
+            toast(`مزاجكِ اليوم: ${m}`, '🌸');
+        }
+
+        function renderMood() {
+            document.querySelectorAll('.mood-btn').forEach(b => {
+                const active = b.dataset.mood === state.mood;
+                b.classList.toggle('border-pinkdark', active);
+                b.classList.toggle('bg-pinkmain/20', active);
+                b.classList.toggle('border-transparent', !active);
+            });
+            if (state.mood) {
+                document.getElementById('mood-msg').textContent = `شعوركِ اليوم: ${state.mood} — يومكِ سعيد مثلكِ 💕`;
+            }
+        }
+
+        // Summary
+        function updateSummary() {
+            const streak = state.weeklyDays.filter(Boolean).length;
+            const doneW = Object.values(state.checkedWorkouts).filter(Boolean).length;
+            const totalCal = state.meals.filter(m => m.done).reduce((s, m) => s + Number(m.cal), 0);
+            document.getElementById('sum-streak').textContent = streak;
+            document.getElementById('sum-workouts').textContent = doneW;
+            document.getElementById('sum-calories').textContent = totalCal;
+        }
+
+        // Workouts
+        let activeWCat = 'all';
+        function filterWorkouts(cat) {
+            activeWCat = cat;
+            document.querySelectorAll('.wcat-btn').forEach(b => {
+                const act = b.dataset.wcat === cat;
+                b.className = `wcat-btn shrink-0 px-4 py-2 rounded-2xl text-sm font-bold transition ${act ? 'bg-pinkdark text-white' : 'bg-white text-plum border border-pinkmain/30'}`;
+            });
+            renderWorkouts();
+        }
+
+        function toggleWorkout(id) {
+            state.checkedWorkouts[id] = !state.checkedWorkouts[id];
+            saveState();
+            renderWorkouts();
+            if (state.checkedWorkouts[id]) toast('رائعة! استمري يا غمزة', '🔥');
+        }
+
+        function renderWorkouts() {
+            const items = activeWCat === 'all' ? workoutsList : workoutsList.filter(w => w.cat === activeWCat);
+            const doneCount = Object.values(state.checkedWorkouts).filter(Boolean).length;
+            document.getElementById('workout-progress-text').textContent = `تم إنجاز ${doneCount} من ${workoutsList.length}`;
+
+            document.getElementById('workouts-grid').innerHTML = items.map(w => {
+                const done = !!state.checkedWorkouts[w.id];
+                return `<label class="card p-4 flex items-center gap-3.5 cursor-pointer ${done ? 'bg-pinksoft/50 border-pinkdark/40' : ''}">
+                    <input type="checkbox" class="chk-input hidden" ${done ? 'checked' : ''} onchange="toggleWorkout('${w.id}')">
+                    <div class="chk-box w-6 h-6 rounded-lg border-2 border-pinkmain flex items-center justify-center shrink-0 transition">
+                        <svg class="w-3.5 h-3.5 text-white opacity-0 transform scale-75 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <div class="chk-text flex-1 flex items-center justify-between gap-2">
+                        <span class="font-extrabold text-sm sm:text-base text-plum">${w.icon} ${w.title}</span>
+                        <span class="text-[11px] font-bold bg-lavsoft text-lavdark px-2.5 py-0.5 rounded-full shrink-0">${w.sets}</span>
+                    </div>
+                </label>`;
+            }).join('');
+        }
+
+        // Timer
+        let timerSec = 60;
+        let timerInt = null;
+        let timerRunning = false;
+
+        function renderTimer() {
+            const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+            const s = String(timerSec % 60).padStart(2, '0');
+            document.getElementById('timer-display').textContent = `${m}:${s}`;
+        }
+
+        function setTimer(sec) {
+            pauseTimer();
+            timerSec = sec;
+            renderTimer();
+        }
+
+        function pauseTimer() {
+            timerRunning = false;
+            clearInterval(timerInt);
+            document.getElementById('timer-toggle-btn').textContent = 'ابدئي ▶';
+        }
+
+        function toggleTimer() {
+            if (timerRunning) {
+                pauseTimer();
+            } else {
+                timerRunning = true;
+                document.getElementById('timer-toggle-btn').textContent = 'إيقاف ⏸';
+                timerInt = setInterval(() => {
+                    if (timerSec > 0) {
+                        timerSec--;
+                        renderTimer();
+                    } else {
+                        pauseTimer();
+                        toast('انتهى الوقت! أحسنتِ يا بطلة 🎉', '⏰');
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            timerSec = 60;
+            renderTimer();
+        }
+
+        // Nutrition
+        function addCustomMeal(e) {
+            e.preventDefault();
+            const name = document.getElementById('meal-name').value.trim();
+            const type = document.getElementById('meal-type').value;
+            const cal = parseInt(document.getElementById('meal-cal').value, 10) || 0;
+            const prot = parseInt(document.getElementById('meal-prot').value, 10) || 0;
+            if (!name) return;
+            state.meals.unshift({ id: 'm_' + Date.now(), name, type, cal, prot, done: true });
+            e.target.reset();
+            saveState();
+            renderMeals();
+            toast('تمت إضافة وجبتكِ الصحية!', '🥗');
+        }
+
+        function toggleMeal(id) {
+            const m = state.meals.find(x => x.id === id);
+            if (m) m.done = !m.done;
+            saveState();
+            renderMeals();
+        }
+
+        function deleteMeal(id) {
+            state.meals = state.meals.filter(x => x.id !== id);
+            saveState();
+            renderMeals();
+        }
+
+        function renderMeals() {
+            const totalCal = state.meals.filter(m => m.done).reduce((s, m) => s + Number(m.cal), 0);
+            const totalProt = state.meals.filter(m => m.done).reduce((s, m) => s + Number(m.prot), 0);
+            document.getElementById('nut-total-cal').textContent = totalCal;
+            document.getElementById('nut-total-prot').textContent = totalProt;
+
+            document.getElementById('meals-list').innerHTML = state.meals.map(m => `
+                <div class="card p-4 flex items-center justify-between gap-3 ${m.done ? 'bg-pinksoft/50 border-pinkdark/40' : ''}">
+                    <label class="flex items-center gap-3 cursor-pointer flex-1">
+                        <input type="checkbox" class="chk-input hidden" ${m.done ? 'checked' : ''} onchange="toggleMeal('${m.id}')">
+                        <div class="chk-box w-5 h-5 rounded-md border-2 border-pinkmain flex items-center justify-center shrink-0 transition">
+                            <svg class="w-3 h-3 text-white opacity-0 transform scale-75 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                        <div class="chk-text">
+                            <div class="font-extrabold text-sm text-plum">${m.name}</div>
+                            <div class="text-[11px] font-bold text-plum/60 mt-0.5">${m.type} • 🔥 ${m.cal} سعرة • 💪 ${m.prot} جم بروتين</div>
+                        </div>
+                    </label>
+                    <button onclick="deleteMeal('${m.id}')" class="text-pinkmain hover:text-pinkdark text-sm font-bold px-2" title="حذف">✕</button>
+                </div>
+            `).join('');
+        }
+
+        // Goals & Weekly Tracker
+        function toggleDay(i) {
+            state.weeklyDays[i] = !state.weeklyDays[i];
+            saveState();
+            renderWeekly();
+            if (state.weeklyDays[i]) toast(`تم تسجيل يوم ${weekDays[i]}!`, '🎉');
+        }
+
+        function renderWeekly() {
+            const count = state.weeklyDays.filter(Boolean).length;
+            document.getElementById('weekly-badge').textContent = `${count} / 7 أيام`;
+            document.getElementById('weekly-grid').innerHTML = weekDays.map((d, i) => {
+                const act = state.weeklyDays[i];
+                return `<button onclick="toggleDay(${i})" class="p-2 sm:p-3 rounded-2xl border flex flex-col items-center gap-1.5 transition ${act ? 'bg-gradient-to-b from-pinkmain to-pinkdark text-white border-transparent shadow-sm' : 'bg-white text-plum border-pinkmain/25'}">
+                    <span class="text-[10px] sm:text-xs font-bold">${d}</span>
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs ${act ? 'bg-white/25' : 'bg-pinksoft'}">${act ? '✓' : '·'}</span>
+                </button>`;
+            }).join('');
+        }
+
+        function addGoal(e) {
+            e.preventDefault();
+            const inp = document.getElementById('goal-input');
+            const text = inp.value.trim();
+            if (!text) return;
+            state.goals.unshift({ id: Date.now(), text, done: false });
+            inp.value = '';
+            saveState();
+            renderGoals();
+            toast('تمت إضافة هدف جديد!', '🎯');
+        }
+
+        function toggleGoal(id) {
+            const g = state.goals.find(x => x.id === id);
+            if (g) g.done = !g.done;
+            saveState();
+            renderGoals();
+        }
+
+        function deleteGoal(id) {
+            state.goals = state.goals.filter(x => x.id !== id);
+            saveState();
+            renderGoals();
+        }
+
+        function renderGoals() {
+            document.getElementById('goals-list').innerHTML = state.goals.map(g => `
+                <div class="flex items-center justify-between gap-2 bg-pinksoft/40 border border-pinkmain/20 rounded-xl p-3">
+                    <label class="flex items-center gap-3 cursor-pointer flex-1">
+                        <input type="checkbox" class="chk-input hidden" ${g.done ? 'checked' : ''} onchange="toggleGoal(${g.id})">
+                        <div class="chk-box w-5 h-5 rounded-md border-2 border-pinkmain flex items-center justify-center shrink-0 transition">
+                            <svg class="w-3 h-3 text-white opacity-0 transform scale-75 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                        <span class="chk-text text-sm font-bold text-plum">${g.text}</span>
+                    </label>
+                    <button onclick="deleteGoal(${g.id})" class="text-pinkmain hover:text-pinkdark text-sm font-bold px-2">✕</button>
+                </div>
+            `).join('');
+        }
+
+        // Journal
+        function saveJournal() {
+            state.journal = document.getElementById('journal-text').value;
+            saveState();
+            document.getElementById('journal-status').textContent = 'تم الحفظ تلقائياً ✓';
+        }
+
+        // Init
+        window.onload = function () {
+            loadState();
+            initPWA();
+            try {
+                document.getElementById('current-date').textContent = new Date().toLocaleDateString('ar-IQ', { weekday: 'long', day: 'numeric', month: 'long' });
+            } catch (e) {}
+
+            document.getElementById('love-quote-text').textContent = `"${quotes[state.quoteIdx]}"`;
+            document.getElementById('journal-text').value = state.journal || '';
+
+            renderWater();
+            renderMood();
+            renderWorkouts();
+            renderTimer();
+            renderMeals();
+            renderWeekly();
+            renderGoals();
+            updateSummary();
+        };
+
+        // PWA Install Logic
+        let deferredPrompt = null;
+
+        function initPWA() {
+            try {
+                const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+                const dismissed = localStorage.getItem('ghamza_install_dismissed') === '1';
+                if (!isStandalone && !dismissed) {
+                    document.getElementById('install-banner').classList.remove('hidden');
+                }
+            } catch (e) {}
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                try {
+                    if (localStorage.getItem('ghamza_install_dismissed') !== '1') {
+                        document.getElementById('install-banner').classList.remove('hidden');
+                    }
+                } catch (err) {}
+            });
+
+            window.addEventListener('appinstalled', () => {
+                document.getElementById('install-banner').classList.add('hidden');
+                deferredPrompt = null;
+                toast('تم تثبيت عالم غمزة على هاتفكِ بنجاح!', '🎉');
+            });
+        }
+
+        function triggerInstall() {
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(() => {
+                    deferredPrompt = null;
+                });
+            } else if (isIOS) {
+                document.getElementById('ios-install-modal').classList.remove('hidden');
+                document.getElementById('ios-install-modal').classList.add('flex');
+            } else {
+                document.getElementById('ios-install-modal').classList.remove('hidden');
+                document.getElementById('ios-install-modal').classList.add('flex');
+            }
+        }
+
+        function closeIosModal() {
+            const modal = document.getElementById('ios-install-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function dismissInstallBanner() {
+            document.getElementById('install-banner').classList.add('hidden');
+            try {
+                localStorage.setItem('ghamza_install_dismissed', '1');
+            } catch (e) {}
+        }
+    </script>
+</body>
+</html>
